@@ -199,7 +199,7 @@
       try {
         requestKey ||= createRequestKey();
         const response=await fetch(CFG.checkout.endpoint+'?action=checkout',{
-          method:'POST',headers:{'content-type':'application/json'},signal:controller.signal,
+          method:'POST',headers:{'content-type':'text/plain;charset=UTF-8'},signal:controller.signal,
           body:JSON.stringify({product:current,email:checkoutEmail.value.trim(),requestKey,acceptOffer:offer.checked,acceptPrivacy:pd.checked})
         });
         const result=await response.json();
