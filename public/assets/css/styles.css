@@ -549,9 +549,10 @@ body.legal main .notice{border-left:2px solid var(--gold-mid);border-top:0;backg
 }
 
 /* Author and review process */
+#method { scroll-margin-top: 120px; }
 .author-layout {
   display: grid;
-  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
   gap: clamp(24px, 6vw, 88px);
   align-items: center;
 }
@@ -600,6 +601,6 @@ body.legal main .notice{border-left:2px solid var(--gold-mid);border-top:0;backg
 .product-author a { color: var(--gold-hi); text-decoration: underline; }
 
 @media (max-width: 700px) {
-  .author-layout { grid-template-columns: 1fr; }
-  .author-portrait { max-width: 240px; }
+  .author-layout { grid-template-columns: 1fr; gap: 16px; }
+  .author-portrait { width: min(100%, 128px); }
 }
