@@ -365,14 +365,23 @@ li{margin:.28em 0}
 }
 .page .paper{padding-bottom:max(64px,calc(48px + env(safe-area-inset-bottom)))}
 #p2 h1{font-size:clamp(25px,5.1vw,48px)}
-#p2 .example-intro{font-size:1.04em}
-#p2 .sample li + li{margin-top:.45em}
-#p2 .example-source{
-  margin-top:12px;
-  color:#6b5940;
-  text-align:center;
-  font-size:.84em;
+#p2 .demo-topics{
+  display:grid;
+  gap:8px;
+  margin:16px 0;
 }
+#p2 .demo-topics a{
+  display:grid;
+  gap:3px;
+  min-height:44px;
+  padding:10px 12px;
+  border:1px solid #bc9b59;
+  border-radius:8px;
+  color:#513607;
+  text-decoration:none;
+}
+#p2 .demo-topics a:hover b,
+#p2 .demo-topics a:focus-visible b{text-decoration:underline}
 .example-price{text-align:center;color:#684917}
 .example-actions{
   display:flex;
@@ -450,19 +459,16 @@ li{margin:.28em 0}
 <div class="paper" tabindex="0">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
-<div class="eyebrow">ФРАГМЕНТ ПЕРСОНАЛЬНОЙ КАРТЫ</div>
-<h1>ЧТО СВЯЗЫВАЕТ ВАШИ РЕШЕНИЯ</h1>
+<div class="eyebrow">ДЕМО-КАРТА</div>
+<h1>ЧТО МОЖНО УВИДЕТЬ В КАРТЕ</h1>
 <div class="gold-line"><span>✦</span></div>
 </header>
 <main>
-<p class="example-intro"><b>Ваша сильная сторона — превращать сложную ситуацию в понятный следующий шаг.</b> В карте видно, в каких условиях это помогает и почему в других ситуациях тот же подход даёт сбой.</p>
-<div class="sample">
-<p><b>Решения.</b> Вы двигаетесь быстрее, когда знаете, что будет считаться готовым. «Собрать и показать первую версию» даёт вам точку завершения. «Сделать хороший проект» оставляет место для бесконечной подготовки.</p>
-<p><b>Деньги.</b> Вы умеете организовать сложную работу и дать клиенту понятный результат. Чтобы доход мог повторяться, проверьте, кому ещё нужен такой результат, что входит в работу и когда за неё платят.</p>
-<p><b>Отношения.</b> В напряжённом разговоре вы можете быстро предложить выход. Иногда близкому сначала нужно, чтобы его услышали. Спросите: «Тебе сейчас важно выговориться или вместе решить, что делать?»</p>
-</div>
-<p class="task"><b>Общий вывод карты.</b> Прежде чем предлагать решение, проясните, какой результат нужен и кому. Для себя определите, что будет считаться готовым. С клиентом согласуйте, за что он платит. В близком разговоре сначала узнайте, чего ждёт собеседник.</p>
-<p class="example-source">Фрагмент персональной карты без личных данных.</p>
+<nav class="demo-topics" aria-label="Разделы демонстрационной карты">
+  <a href="#p15"><b>Деньги</b><span>За что вам могут платить и где ваш труд остаётся недооценённым.</span></a>
+  <a href="#p12"><b>Теневая сторона в ресурсе</b><span>Когда сильное качество мешает и как вернуть ему пользу.</span></a>
+  <a href="#p19"><b>Работа и подходящая ниша</b><span>Где применить сильные стороны и как проверить направление.</span></a>
+</nav>
 <p class="example-price"><strong>Стоимость карты — 14 900 ₽</strong></p>
 <nav class="example-actions" aria-label="Действия после примера">
   <a href="/pkch?checkout=pkch#pkch-order">Начать разбор</a>
