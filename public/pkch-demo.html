@@ -23,31 +23,36 @@ html,body{
 }
 body{position:fixed;inset:0;touch-action:pan-y}
 .page{
-  position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+  --navigation-height:calc(60px + env(safe-area-inset-bottom, 0px));
+  position:absolute;inset:0;display:none;align-items:flex-start;justify-content:center;
   background:#080706;z-index:1;
 }
 #p1{display:flex}
 .page:target{display:flex;z-index:20}
 .paper{
-  position:relative;width:min(100vw,900px);height:100vh;height:100dvh;
+  position:relative;width:min(100vw,900px);
+  height:calc(100% - var(--navigation-height));
   overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
   background:var(--ivory);color:var(--ink);
-  padding:clamp(34px,5vh,64px) clamp(36px,7vw,92px) clamp(34px,5vh,58px);
+  padding:18px;
   box-shadow:0 0 45px rgba(0,0,0,.5);
 }
-.paper:before{
-  content:"";position:absolute;inset:18px;border:1px solid rgba(184,134,47,.75);
-  pointer-events:none;
+.paper-frame{
+  position:relative;
+  min-height:100%;
+  border:1px solid rgba(184,134,47,.75);
+  padding:clamp(16px,3vh,46px) max(18px,calc(clamp(36px,7vw,92px) - 18px)) 28px;
 }
-.paper:after{
-  content:"";position:absolute;inset:23px;border:1px solid rgba(184,134,47,.28);
+.paper-frame::after{
+  content:"";position:absolute;inset:4px;
+  border:1px solid rgba(184,134,47,.28);
   pointer-events:none;
 }
 .cover .paper,.final .paper{
   background:radial-gradient(circle at 50% 25%,#1b1409 0,#070604 47%,#020202 100%);
   color:#ead8ad;
 }
-.cover .paper:before,.final .paper:before{border-color:rgba(226,187,103,.75)}
+.cover .paper-frame,.final .paper-frame{border-color:rgba(226,187,103,.75)}
 header{text-align:center;position:relative;z-index:2}
 .logo{
   width:clamp(58px,10vw,108px);aspect-ratio:1/1;display:block;margin:0 auto 12px;
@@ -142,28 +147,29 @@ li{margin:.28em 0}
 .final-quote{text-align:center;font-size:1.15em;line-height:1.5;margin-top:2vh}
 .signature{text-align:center;margin-top:24px}
 .arrow{
-  position:fixed;z-index:1000;top:50%;transform:translateY(-50%);
-  width:48px;height:96px;border:1px solid rgba(226,187,103,.75);
-  border-radius:22px;background:rgba(8,7,6,.9);color:#edcf88;
+  position:fixed;z-index:1000;
+  bottom:calc(8px + env(safe-area-inset-bottom, 0px));
+  width:44px;height:44px;border:1px solid rgba(226,187,103,.75);
+  border-radius:50%;background:#080706;color:#edcf88;
   text-decoration:none;display:flex;align-items:center;justify-content:center;
-  font:42px/1 Arial,sans-serif;box-shadow:0 4px 22px rgba(0,0,0,.55);
+  font:34px/1 Arial,sans-serif;
   touch-action:manipulation;user-select:none;
 }
-.arrow.left{left:max(3px,env(safe-area-inset-left))}
-.arrow.right{right:max(3px,env(safe-area-inset-right))}
-.arrow:active{transform:translateY(-50%) scale(.94)}
+.arrow.left{left:max(12px,calc((100vw - 900px) / 2 + 12px),env(safe-area-inset-left))}
+.arrow.right{right:max(12px,calc((100vw - 900px) / 2 + 12px),env(safe-area-inset-right))}
+.arrow:active{transform:scale(.94)}
 .arrow.disabled{opacity:.18;pointer-events:none}
 .page-counter{
   position:fixed;z-index:1001;left:50%;
-  bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);
+  bottom:calc(18px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);
   min-width:72px;padding:5px 12px;border-radius:99px;
   border:1px solid rgba(226,187,103,.55);
   background:rgba(5,5,4,.8);color:#ecd08b;text-align:center;
   font:600 12px/1.1 Arial,sans-serif;pointer-events:none;
 }
 @media(max-width:520px){
-  .paper{padding:34px 36px 42px}
-  .paper:before{inset:10px}.paper:after{inset:14px}
+  .paper{padding:10px}
+  .paper-frame{padding:20px 20px 26px}
   .logo{width:58px;margin-bottom:7px}.cover .logo{width:155px}
   h1{font-size:30px}.cover h1,.final h1{font-size:36px}
   main{font-size:15.5px;line-height:1.42}
@@ -172,10 +178,9 @@ li{margin:.28em 0}
   .data-grid div{grid-template-columns:1fr;padding:8px 3px}
   .data-grid span{font-size:.82em;margin-bottom:2px}
   .route li{padding:3px 0 5px}
-  .arrow{width:40px;height:86px;font-size:34px}
 }
 @media(max-height:700px){
-  .paper{padding-top:22px;padding-bottom:34px}
+  .paper-frame{padding-top:14px}
   .logo{width:48px;margin-bottom:4px}.cover .logo{width:120px}
   .eyebrow{margin-bottom:5px}
   h1{font-size:26px}.cover h1,.final h1{font-size:33px}
@@ -363,25 +368,6 @@ li{margin:.28em 0}
   .cta-note{margin:5px auto!important;padding:6px 9px!important}
   .authenticity-stamp{margin:5px auto;padding:4px 8px}
 }
-.page .paper{padding-bottom:max(64px,calc(48px + env(safe-area-inset-bottom)))}
-#p2 h1{font-size:clamp(25px,5.1vw,48px)}
-#p2 .demo-topics{
-  display:grid;
-  gap:8px;
-  margin:16px 0;
-}
-#p2 .demo-topics a{
-  display:grid;
-  gap:3px;
-  min-height:44px;
-  padding:10px 12px;
-  border:1px solid #bc9b59;
-  border-radius:8px;
-  color:#513607;
-  text-decoration:none;
-}
-#p2 .demo-topics a:hover b,
-#p2 .demo-topics a:focus-visible b{text-decoration:underline}
 .example-price{text-align:center;color:#684917}
 .example-actions{
   display:flex;
@@ -409,36 +395,13 @@ li{margin:.28em 0}
 }
 .example-actions a:focus-visible{outline:2px solid #805817;outline-offset:2px}
 @media(max-width:700px){
-  .page{
-    inset:0;
-    align-items:flex-start;
-  }
-  .page .paper{
-    height:calc(100% - 60px - env(safe-area-inset-bottom, 0px));
-    padding-bottom:24px;
-  }
   .example-actions{flex-direction:column}
-  .arrow{
-    top:auto;bottom:max(8px,env(safe-area-inset-bottom));
-    width:44px;height:44px;transform:none;
-  }
-  .arrow:active{transform:scale(.94)}
-  .arrow.left{left:max(12px,env(safe-area-inset-left))}
-  .arrow.right{right:max(12px,env(safe-area-inset-right))}
-}
-@media(max-width:520px){
-  #p2 .paper{padding:22px 22px 24px}
-  #p2 .logo,#p2 .corner,#p2 .paper:before,#p2 .paper:after{display:none}
-  #p2 main{font-size:16px;line-height:1.43}
-}
-@media(max-height:620px){
-  #p19 .section-icon{display:none}
 }
 </style>
 </head>
 <body>
 <section aria-label="Страница 1 из 29" class="page cover" id="p1">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">ДЕМОНСТРАЦИОННАЯ ВЕРСИЯ</div>
@@ -450,35 +413,33 @@ li{margin:.28em 0}
 <a class="open-link" href="#p2">Посмотреть пример</a>
 <p class="micro">Листайте свайпом или стрелками. Длинные страницы прокручиваются.</p>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left disabled" href="#p1">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p2">›</a><div class="page-counter">1 / 29</div></section>
 <section aria-label="Страница 2 из 29" class="page" id="p2">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
-<div class="eyebrow">ДЕМО-КАРТА</div>
-<h1>ЧТО МОЖНО УВИДЕТЬ В КАРТЕ</h1>
+<div class="eyebrow">ФРАГМЕНТ ПЕРСОНАЛЬНОЙ КАРТЫ</div>
+<h1>ДЕНЬГИ</h1>
 <div class="gold-line"><span>✦</span></div>
 </header>
 <main>
-<nav class="demo-topics" aria-label="Разделы демонстрационной карты">
-  <a href="#p15"><b>Деньги</b><span>За что вам могут платить и где ваш труд остаётся недооценённым.</span></a>
-  <a href="#p12"><b>Теневая сторона в ресурсе</b><span>Когда сильное качество мешает и как вернуть ему пользу.</span></a>
-  <a href="#p19"><b>Работа и подходящая ниша</b><span>Где применить сильные стороны и как проверить направление.</span></a>
-</nav>
+<div class="quote"><strong>Ваш возможный денежный ресурс — создавать надёжный результат, организуя сложную работу.</strong></div>
+<p><strong>Простой пример.</strong> Один проект завершён успешно. Но новый доход появится только после нового заказа. Если понятен тип задачи, результат и круг клиентов, успешную работу легче предлагать снова.</p>
+<p><strong>Вопрос к себе.</strong> За какой организованный вами результат люди уже готовы платить — и что необходимо, чтобы он не оставался разовым?</p>
 <p class="example-price"><strong>Стоимость карты — 14 900 ₽</strong></p>
 <nav class="example-actions" aria-label="Действия после примера">
   <a href="/pkch?checkout=pkch#pkch-order">Начать разбор</a>
   <a href="#p4">Посмотреть все разделы</a>
 </nav>
 </main>
-</div>
+</div></div>
 <a aria-label="Предыдущая страница" class="arrow left" href="#p1">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p3">›</a><div class="page-counter">2 / 29</div></section>
 <section aria-label="Страница 3 из 29" class="page" id="p3">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">ЧТО ПОЛУЧАЕТ ЧЕЛОВЕК</div>
@@ -491,13 +452,13 @@ li{margin:.28em 0}
 <div class="quote">Я сопоставляю пять систем в таблице пересечений и сверяю выводы с вашим опытом.</div>
 <p>Важные выводы проверяются по нескольким признакам и сопоставляются с фактами жизни человека.</p>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p2">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p4">›</a><div class="page-counter">3 / 29</div></section>
 <section aria-label="Страница 4 из 29" class="page" id="p4">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">МАРШРУТ 01–06</div>
@@ -514,13 +475,13 @@ li{margin:.28em 0}
 <li><b>Финансовый паттерн</b><span>Как вы создаёте ценность, получаете результат и где теряете ресурс.</span></li>
 </ol>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p3">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p5">›</a><div class="page-counter">4 / 29</div></section>
 <section aria-label="Страница 5 из 29" class="page" id="p5">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">МАРШРУТ 07–12</div>
@@ -537,13 +498,13 @@ li{margin:.28em 0}
 <li><b>Точка Отсчёта</b><span>Один понятный шаг после прочтения Карты.</span></li>
 </ol>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p4">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p6">›</a><div class="page-counter">5 / 29</div></section>
 <section aria-label="Страница 6 из 29" class="page" id="p6">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">НЕ ПРОСТО ОПИСАНИЕ</div>
@@ -562,13 +523,13 @@ li{margin:.28em 0}
 <li>с какого небольшого действия лучше начать.</li>
 </ul>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p5">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p7">›</a><div class="page-counter">6 / 29</div></section>
 <section aria-label="Страница 7 из 29" class="page" id="p7">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">ПРАВИЛА РАБОТЫ С КАРТОЙ</div>
@@ -584,13 +545,13 @@ li{margin:.28em 0}
 </div>
 <div class="quote">Понимание своей природы — не финальная цель.<br/>Это точка, с которой начинается движение.</div>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p6">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p8">›</a><div class="page-counter">7 / 29</div></section>
 <section aria-label="Страница 8 из 29" class="page" id="p8">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">ЛОГИКА ИССЛЕДОВАНИЯ</div>
@@ -599,20 +560,20 @@ li{margin:.28em 0}
 </header>
 <main>
 <div class="ladder">
-<p><b>Природная основа</b><br/><span>Сначала Карта показывает качества, которые являются для человека естественными.</span></p>
-<p><b>Проявление</b><br/><span>Затем — как эти качества проявляются в решениях, деньгах и отношениях.</span></p>
+<p><b>Природная основа</b><br/><span>Я сопоставляю расчёты пяти систем в таблице пересечений и сверяю выводы с вашим опытом. Так складывается описание ваших природных качеств.</span></p>
+<p><b>Проявление</b><br/><span>Затем — как эти качества проявляются в работе, деньгах и отношениях.</span></p>
 <p><b>Ограничение и опора</b><br/><span>Становится понятно, что помогает двигаться, а что забирает силы.</span></p>
 <p><b>Синтез</b><br/><span>Все выводы соединяются в одну понятную картину.</span></p>
 <p><b>Действие</b><br/><span>Карта завершается одним персональным действием — Точкой Отсчёта.</span></p>
 </div>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p7">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p9">›</a><div class="page-counter">8 / 29</div></section>
 <section aria-label="Страница 9 из 29" class="page" id="p9">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">ФУНДАМЕНТ ЛИЧНОСТИ</div>
@@ -630,13 +591,13 @@ li{margin:.28em 0}
 </ul>
 <div class="sample"><b>Результат раздела</b><br/>Человек получает не ярлык, а объяснение связей, которые он может проверить на событиях собственной жизни.</div>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p8">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p10">›</a><div class="page-counter">9 / 29</div></section>
 <section aria-label="Страница 10 из 29" class="page" id="p10">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">КАК ВЫГЛЯДИТ ПЕРСОНАЛЬНЫЙ ВЫВОД</div>
@@ -654,13 +615,13 @@ li{margin:.28em 0}
 <li>вопрос, который можно проверить собственной жизнью.</li>
 </ul>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p9">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p11">›</a><div class="page-counter">10 / 29</div></section>
 <section aria-label="Страница 11 из 29" class="page" id="p11">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">ВАША ЕСТЕСТВЕННАЯ ОПОРА</div>
@@ -678,13 +639,13 @@ li{margin:.28em 0}
 </div>
 <p class="note">Сильная сторона не превращается в ярлык. Важно увидеть, в каких условиях она помогает и когда начинает ограничивать.<br/><br/><b>Вывод раздела</b> кратко фиксирует, на что человек действительно может опереться.</p>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p10">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p12">›</a><div class="page-counter">11 / 29</div></section>
 <section aria-label="Страница 12 из 29" class="page" id="p12">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">ОБРАТНАЯ СТОРОНА СИЛЫ</div>
@@ -699,13 +660,13 @@ li{margin:.28em 0}
 </div>
 <div class="formula">Сильная сторона → Автоматическая реакция → Ограничение → Осознанный выбор<br/><br/><b>Вывод раздела</b> показывает, что важно замечать в собственных действиях.</div>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p11">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p13">›</a><div class="page-counter">12 / 29</div></section>
 <section aria-label="Страница 13 из 29" class="page" id="p13">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">ЕСТЕСТВЕННОЕ ВПЕЧАТЛЕНИЕ</div>
@@ -722,13 +683,13 @@ li{margin:.28em 0}
 </ul>
 <div class="formula">Понятность → Последовательность → Доверие</div>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p12">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p14">›</a><div class="page-counter">13 / 29</div></section>
 <section aria-label="Страница 14 из 29" class="page" id="p14">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">КАК ПОЯВЛЯЕТСЯ ЯСНОСТЬ</div>
@@ -746,13 +707,13 @@ li{margin:.28em 0}
 </ul>
 <div class="quote">Цель — не заставить человека решать быстрее.<br/>Цель — повысить качество выбора.</div>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p13">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p15">›</a><div class="page-counter">14 / 29</div></section>
 <section aria-label="Страница 15 из 29" class="page" id="p15">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">КАК СОЗДАЁТСЯ ЦЕННОСТЬ</div>
@@ -770,13 +731,13 @@ li{margin:.28em 0}
 </ul>
 <div class="formula">Ценность → Понятный результат → Доверие → Доход</div>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p14">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p16">›</a><div class="page-counter">15 / 29</div></section>
 <section aria-label="Страница 16 из 29" class="page" id="p16">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">ПРАКТИЧЕСКИЙ РЕЗУЛЬТАТ</div>
@@ -792,13 +753,13 @@ li{margin:.28em 0}
 <div><b>Что изменить</b><span>Какой первый шаг можно сделать после прочтения Карты.</span></div>
 </div>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p15">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p17">›</a><div class="page-counter">16 / 29</div></section>
 <section aria-label="Страница 17 из 29" class="page" id="p17">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">ЧТО СТОИТ ЗА ПОВТОРАМИ</div>
@@ -814,13 +775,13 @@ li{margin:.28em 0}
 </div>
 <p>Карта помогает сохранить сильную сторону, но применять её более осознанно.</p>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p16">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p18">›</a><div class="page-counter">17 / 29</div></section>
 <section aria-label="Страница 18 из 29" class="page" id="p18">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">ГЛАВНАЯ ВНУТРЕННЯЯ ОПОРА</div>
@@ -838,13 +799,13 @@ li{margin:.28em 0}
 </ul>
 <div class="formula">Опора → Ясность → Действие</div>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p17">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p19">›</a><div class="page-counter">18 / 29</div></section>
 <section aria-label="Страница 19 из 29" class="page" id="p19">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">КАК РЕАЛИЗОВЫВАТЬСЯ ИМЕННО ВАМ</div>
@@ -864,13 +825,13 @@ li{margin:.28em 0}
   <a href="https://t.me/alexandr_kandakov?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%20%D0%9F%D0%9A%D0%A7.%20%D0%9C%D0%BE%D0%B9%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%3A%20">Задать вопрос о своей ситуации</a>
 </nav>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p18">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p20">›</a><div class="page-counter">19 / 29</div></section>
 <section aria-label="Страница 20 из 29" class="page" id="p20">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">ЕДИНАЯ ЛОГИКА КАРТЫ</div>
@@ -883,13 +844,13 @@ li{margin:.28em 0}
 <div class="flow">Природная основа → Решения → Финансовый паттерн → Корневая причина → Точка Силы → Линия Реализации</div>
 <p>Здесь человек видит не отдельные характеристики, а одну понятную картину, которую можно проверить своей жизнью.</p>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p19">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p21">›</a><div class="page-counter">20 / 29</div></section>
 <section aria-label="Страница 21 из 29" class="page" id="p21">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">КЛЮЧЕВОЙ ВЫВОД КАРТЫ</div>
@@ -907,13 +868,13 @@ li{margin:.28em 0}
 </ul>
 <div class="formula">Понимание → Выбор → Действие</div>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p20">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p22">›</a><div class="page-counter">21 / 29</div></section>
 <section aria-label="Страница 22 из 29" class="page" id="p22">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">ГДЕ ТЕРЯЕТСЯ ВНУТРЕННИЙ РЕСУРС</div>
@@ -930,13 +891,13 @@ li{margin:.28em 0}
 <div><b>Что важно изменить</b><span>Как раньше заметить знакомый сценарий и выбрать иначе.</span></div>
 </div>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p21">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p23">›</a><div class="page-counter">22 / 29</div></section>
 <section aria-label="Страница 23 из 29" class="page" id="p23">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">КАК ЭТО ПРОИСХОДИТ</div>
@@ -953,13 +914,13 @@ li{margin:.28em 0}
 <p class="task">Карта показывает персональную цепочку без универсального списка реакций.</p>
 </div>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p22">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p24">›</a><div class="page-counter">23 / 29</div></section>
 <section aria-label="Страница 24 из 29" class="page" id="p24">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">КАК ВЕРНУТЬСЯ К ОПОРЕ</div>
@@ -976,13 +937,13 @@ li{margin:.28em 0}
 <p class="task">Потеря энергии → Осознание → Опора → Выбор</p>
 </div>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p23">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p25">›</a><div class="page-counter">24 / 29</div></section>
 <section aria-label="Страница 25 из 29" class="page" id="p25">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">ПЕРВОЕ ДЕЙСТВИЕ</div>
@@ -1000,13 +961,13 @@ li{margin:.28em 0}
 </ul>
 <div class="quote">Точка Отсчёта не является полной жизненной стратегией. Она помогает начать проверку с одного действия.</div>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p24">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p26">›</a><div class="page-counter">25 / 29</div></section>
 <section aria-label="Страница 26 из 29" class="page" id="p26">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">КАК МОЖЕТ ВЫГЛЯДЕТЬ ТОЧКА ОТСЧЁТА</div>
@@ -1021,13 +982,13 @@ li{margin:.28em 0}
 </div>
 <p class="note">В реальной Карте вопросы и действие формулируются персонально — на основе природной основы, решений, Корневой причины, Точки Силы, Точки Потери Энергии и Линии Реализации.</p>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p25">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p27">›</a><div class="page-counter">26 / 29</div></section>
 <section aria-label="Страница 27 из 29" class="page" id="p27">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">ДОКУМЕНТ ДЛЯ ВОЗВРАЩЕНИЯ</div>
@@ -1045,13 +1006,13 @@ li{margin:.28em 0}
 </ul>
 <p>Повторное чтение помогает заметить то, что раньше не совпадало с опытом или ещё не было видно.</p>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p26">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p28">›</a><div class="page-counter">27 / 29</div></section>
 <section aria-label="Страница 28 из 29" class="page final" id="p28">
-<div class="paper" tabindex="0">
+<div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
 <div class="eyebrow">МЕТОД КАНДАКОВА</div>
@@ -1068,12 +1029,12 @@ li{margin:.28em 0}
 <div class="ornament">✦</div>
 <p class="signature">Автор Метода Кандакова<br/><b>Александр Кандаков</b></p>
 </main>
-</div>
+</div></div>
 
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p27">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p29">›</a><div class="page-counter">28 / 29</div></section>
-<section aria-label="Страница 29 из 29" class="page cta-page" id="p29"><div class="paper" tabindex="0"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><header><div aria-hidden="true" class="logo"></div><div class="eyebrow">ПЕРСОНАЛЬНОЕ СОЗДАНИЕ</div><h1>ПОЛУЧИТЬ СВОЮ КАРТУ</h1><div class="gold-line"><span>✦</span></div></header><main><p class="lead">Ваша Персональная Карта создаётся индивидуально по точным исходным данным. Выводы сопоставляются между собой и формулируются так, чтобы их можно было проверить фактами собственной жизни.</p><h2 class="cta-subtitle">В Персональную Карту входят</h2><ul class="cta-list"><li>Паспорт Карты и номер документа</li><li>Кто вы по своей природе</li><li>Сильные стороны и ограничения</li><li>Как вас воспринимают другие</li><li>Принятие решений</li><li>Финансовый паттерн</li><li>Корневая причина</li><li>Точка Силы</li><li>Линия реализации</li><li>Синтез</li><li>Точка Потери Энергии</li><li>Точка Отсчёта</li></ul><div class="price-card"><span>Стоимость создания</span><strong>14 900 ₽</strong></div><a class="telegram-button" href="/pkch?checkout=pkch#pkch-order">ПЕРЕЙТИ К ОПЛАТЕ</a><a href="/pkch" style="display:block;margin:18px auto 0;text-align:center;color:#8b6a34;text-decoration:none;font-size:14px;letter-spacing:.08em;">← ВЕРНУТЬСЯ К ПКЧ</a><p class="note cta-note">После перехода вы увидите порядок оформления, необходимые данные, срок подготовки и дальнейшие шаги.</p><div class="authenticity-stamp">АВТОРСКАЯ СИСТЕМА<br/><b>МЕТОД КАНДАКОВА · ВЕРСИЯ 1.0</b></div><div class="cta-final">Понимание своей природы — это начало осознанных решений.</div></main></div><a aria-label="Предыдущая страница" class="arrow left" href="#p28">‹</a><a aria-label="Следующая страница" class="arrow right disabled" href="#p29">›</a><div class="page-counter">29 / 29</div></section><script>
+<section aria-label="Страница 29 из 29" class="page cta-page" id="p29"><div class="paper" tabindex="0"><div class="paper-frame"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><header><div aria-hidden="true" class="logo"></div><div class="eyebrow">ПЕРСОНАЛЬНОЕ СОЗДАНИЕ</div><h1>ПОЛУЧИТЬ СВОЮ КАРТУ</h1><div class="gold-line"><span>✦</span></div></header><main><p class="lead">Ваша Персональная Карта создаётся индивидуально по точным исходным данным. Выводы сопоставляются между собой и формулируются так, чтобы их можно было проверить фактами собственной жизни.</p><h2 class="cta-subtitle">В Персональную Карту входят</h2><ul class="cta-list"><li>Паспорт Карты и номер документа</li><li>Кто вы по своей природе</li><li>Сильные стороны и ограничения</li><li>Как вас воспринимают другие</li><li>Принятие решений</li><li>Финансовый паттерн</li><li>Корневая причина</li><li>Точка Силы</li><li>Линия реализации</li><li>Синтез</li><li>Точка Потери Энергии</li><li>Точка Отсчёта</li></ul><div class="price-card"><span>Стоимость создания</span><strong>14 900 ₽</strong></div><a class="telegram-button" href="/pkch?checkout=pkch#pkch-order">ПЕРЕЙТИ К ОПЛАТЕ</a><a href="/pkch" style="display:block;margin:18px auto 0;text-align:center;color:#8b6a34;text-decoration:none;font-size:14px;letter-spacing:.08em;">← ВЕРНУТЬСЯ К ПКЧ</a><p class="note cta-note">После перехода вы увидите порядок оформления, необходимые данные, срок подготовки и дальнейшие шаги.</p><div class="authenticity-stamp">АВТОРСКАЯ СИСТЕМА<br/><b>МЕТОД КАНДАКОВА · ВЕРСИЯ 1.0</b></div><div class="cta-final">Понимание своей природы — это начало осознанных решений.</div></main></div></div><a aria-label="Предыдущая страница" class="arrow left" href="#p28">‹</a><a aria-label="Следующая страница" class="arrow right disabled" href="#p29">›</a><div class="page-counter">29 / 29</div></section><script>
 (function(){
   const pages = Array.from(document.querySelectorAll('.page'));
   function currentIndex(){
