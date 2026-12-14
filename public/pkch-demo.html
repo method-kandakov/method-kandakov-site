@@ -282,28 +282,6 @@ li{margin:.28em 0}
   break-inside:avoid;
   margin:.25em 0;
 }
-.price-card{
-  width:min(360px,88%);
-  margin:16px auto 13px;
-  padding:12px 20px;
-  text-align:center;
-  border-top:1px solid rgba(184,134,47,.55);
-  border-bottom:1px solid rgba(184,134,47,.55);
-}
-.price-card span{
-  display:block;
-  color:#6a5b47;
-  font:600 11px/1.2 Arial,sans-serif;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  margin-bottom:5px;
-}
-.price-card strong{
-  display:block;
-  color:#805817;
-  font-size:1.65em;
-  font-weight:400;
-}
 .telegram-button{
   display:block;
   width:min(430px,92%);
@@ -354,8 +332,6 @@ li{margin:.28em 0}
   .unique-code-plaque{min-height:42px;padding:7px 12px!important;font-size:1.06em}
   .cta-list{columns:1;margin:6px 0 8px}
   .cta-subtitle{font-size:1em}
-  .price-card{margin:9px auto 8px;padding:8px 14px}
-  .price-card strong{font-size:1.45em}
   .telegram-button{margin:9px auto 5px;padding:14px 16px;font-size:11px}
   .cta-note{font-size:.82em}
   .authenticity-stamp{margin:8px auto 5px;padding:6px 10px;font-size:7.8px}
@@ -363,39 +339,9 @@ li{margin:.28em 0}
 }
 @media(max-height:700px){
   .cta-list{columns:2;font-size:.84em;margin:4px 0}
-  .price-card{margin:5px auto;padding:5px 12px}
   .telegram-button{margin:6px auto 3px;padding:11px 14px}
   .cta-note{margin:5px auto!important;padding:6px 9px!important}
   .authenticity-stamp{margin:5px auto;padding:4px 8px}
-}
-.example-price{text-align:center;color:#684917}
-.example-actions{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:8px;
-  margin:12px auto 0;
-}
-.example-actions a{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  min-height:44px;
-  padding:8px 12px;
-  border:1px solid #936823;
-  border-radius:999px;
-  color:#513607;
-  text-align:center;
-  text-decoration:none;
-  font:700 13px/1.25 Arial,sans-serif;
-}
-.example-actions a:first-child{
-  background:#eac875;
-  color:#201503;
-}
-.example-actions a:focus-visible{outline:2px solid #805817;outline-offset:2px}
-@media(max-width:700px){
-  .example-actions{flex-direction:column}
 }
 </style>
 </head>
@@ -409,7 +355,7 @@ li{margin:.28em 0}
 <div class="gold-line"><span>✦</span></div>
 </header>
 <main>
-<p class="cover-note">Посмотрите фрагмент Персональной карты о деньгах и полное оглавление.</p>
+<p class="cover-note">Посмотрите, из каких разделов состоит Персональная Карта Человека.</p>
 <a class="open-link" href="#p2">Посмотреть пример</a>
 <p class="micro">Листайте свайпом или стрелками. Длинные страницы прокручиваются.</p>
 </main>
@@ -422,19 +368,20 @@ li{margin:.28em 0}
 <div class="paper" tabindex="0"><div class="paper-frame">
 <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
 <header><div aria-hidden="true" class="logo"></div>
-<div class="eyebrow">ФРАГМЕНТ ПЕРСОНАЛЬНОЙ КАРТЫ</div>
-<h1>ДЕНЬГИ</h1>
-<div class="gold-line"><span>✦</span></div>
+<div class="eyebrow">ДЕМОНСТРАЦИОННАЯ КАРТА ЧЕЛОВЕКА</div>
+<h1>ПАСПОРТ КАРТЫ</h1>
+<div class="gold-line"><span>✦</span></div><div class="section-icon"><svg viewbox="0 0 120 120"><rect height="64" rx="8" width="76" x="22" y="28"></rect><circle cx="46" cy="52" r="10"></circle><path d="M33 78c4-12 22-12 26 0M66 48h20M66 60h20M66 72h14"></path></svg></div>
 </header>
 <main>
-<div class="quote"><strong>Ваш возможный денежный ресурс — создавать надёжный результат, организуя сложную работу.</strong></div>
-<p><strong>Простой пример.</strong> Один проект завершён успешно. Но новый доход появится только после нового заказа. Если понятен тип задачи, результат и круг клиентов, успешную работу легче предлагать снова.</p>
-<p><strong>Вопрос к себе.</strong> За какой организованный вами результат люди уже готовы платить — и что необходимо, чтобы он не оставался разовым?</p>
-<p class="example-price"><strong>Стоимость карты — 14 900 ₽</strong></p>
-<nav class="example-actions" aria-label="Действия после примера">
-  <a href="/pkch?checkout=pkch#pkch-order">Начать разбор</a>
-  <a href="#p4">Посмотреть все разделы</a>
-</nav>
+<div class="data-grid">
+<div><span>Владелец Карты</span><b>Демонстрационный экземпляр</b></div>
+<div><span>Тип документа</span><b>ПКЧ — Персональная Карта Человека</b></div>
+<div class="unique-code-row"><span>Номер документа</span><b class="unique-code-plaque">К-XX-XX-XXXXXX</b></div>
+<div><span>Система</span><b>Метод Кандакова 1.0</b></div>
+<div><span>Версия Карты</span><b>Персональная версия</b></div>
+<div><span>Статус документа</span><b>Ознакомительная версия</b></div>
+<div><span>Место хранения</span><b>Архив Метода Кандакова</b></div></div>
+<p class="note">В персональной Карте имя владельца, исходные данные, номер документа, выводы и рекомендации создаются индивидуально.</p>
 </main>
 </div></div>
 <a aria-label="Предыдущая страница" class="arrow left" href="#p1">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p3">›</a><div class="page-counter">2 / 29</div></section>
@@ -820,10 +767,6 @@ li{margin:.28em 0}
 <p><b>Где это полезно.</b> Когда группе нужно договориться и начать действовать.</p>
 <p><b>Как проверить.</b> Назовите группе цель, первый шаг и кто за него берётся. Спросите, всем ли понятно, что делать дальше.</p>
 </div>
-<nav class="example-actions" aria-label="Действия после примера">
-  <a href="/pkch?checkout=pkch#pkch-order">Получить свою карту — 14 900 ₽</a>
-  <a href="https://t.me/alexandr_kandakov?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%20%D0%9F%D0%9A%D0%A7.%20%D0%9C%D0%BE%D0%B9%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%3A%20">Задать вопрос о своей ситуации</a>
-</nav>
 </main>
 </div></div>
 
@@ -1034,7 +977,7 @@ li{margin:.28em 0}
 
 
 <a aria-label="Предыдущая страница" class="arrow left" href="#p27">‹</a><a aria-label="Следующая страница" class="arrow right" href="#p29">›</a><div class="page-counter">28 / 29</div></section>
-<section aria-label="Страница 29 из 29" class="page cta-page" id="p29"><div class="paper" tabindex="0"><div class="paper-frame"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><header><div aria-hidden="true" class="logo"></div><div class="eyebrow">ПЕРСОНАЛЬНОЕ СОЗДАНИЕ</div><h1>ПОЛУЧИТЬ СВОЮ КАРТУ</h1><div class="gold-line"><span>✦</span></div></header><main><p class="lead">Ваша Персональная Карта создаётся индивидуально по точным исходным данным. Выводы сопоставляются между собой и формулируются так, чтобы их можно было проверить фактами собственной жизни.</p><h2 class="cta-subtitle">В Персональную Карту входят</h2><ul class="cta-list"><li>Паспорт Карты и номер документа</li><li>Кто вы по своей природе</li><li>Сильные стороны и ограничения</li><li>Как вас воспринимают другие</li><li>Принятие решений</li><li>Финансовый паттерн</li><li>Корневая причина</li><li>Точка Силы</li><li>Линия реализации</li><li>Синтез</li><li>Точка Потери Энергии</li><li>Точка Отсчёта</li></ul><div class="price-card"><span>Стоимость создания</span><strong>14 900 ₽</strong></div><a class="telegram-button" href="/pkch?checkout=pkch#pkch-order">ПЕРЕЙТИ К ОПЛАТЕ</a><a href="/pkch" style="display:block;margin:18px auto 0;text-align:center;color:#8b6a34;text-decoration:none;font-size:14px;letter-spacing:.08em;">← ВЕРНУТЬСЯ К ПКЧ</a><p class="note cta-note">После перехода вы увидите порядок оформления, необходимые данные, срок подготовки и дальнейшие шаги.</p><div class="authenticity-stamp">АВТОРСКАЯ СИСТЕМА<br/><b>МЕТОД КАНДАКОВА · ВЕРСИЯ 1.0</b></div><div class="cta-final">Понимание своей природы — это начало осознанных решений.</div></main></div></div><a aria-label="Предыдущая страница" class="arrow left" href="#p28">‹</a><a aria-label="Следующая страница" class="arrow right disabled" href="#p29">›</a><div class="page-counter">29 / 29</div></section><script>
+<section aria-label="Страница 29 из 29" class="page cta-page" id="p29"><div class="paper" tabindex="0"><div class="paper-frame"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><header><div aria-hidden="true" class="logo"></div><div class="eyebrow">ПЕРСОНАЛЬНОЕ СОЗДАНИЕ</div><h1>ПОЛУЧИТЬ СВОЮ КАРТУ</h1><div class="gold-line"><span>✦</span></div></header><main><p class="lead">Ваша Персональная Карта создаётся индивидуально по точным исходным данным. Выводы сопоставляются между собой и формулируются так, чтобы их можно было проверить фактами собственной жизни.</p><h2 class="cta-subtitle">В Персональную Карту входят</h2><ul class="cta-list"><li>Паспорт Карты и номер документа</li><li>Кто вы по своей природе</li><li>Сильные стороны и ограничения</li><li>Как вас воспринимают другие</li><li>Принятие решений</li><li>Финансовый паттерн</li><li>Корневая причина</li><li>Точка Силы</li><li>Линия реализации</li><li>Синтез</li><li>Точка Потери Энергии</li><li>Точка Отсчёта</li></ul><a class="telegram-button" href="/pkch?checkout=pkch#pkch-order">ПЕРЕЙТИ К ОПЛАТЕ</a><a href="/pkch" style="display:block;margin:18px auto 0;text-align:center;color:#8b6a34;text-decoration:none;font-size:14px;letter-spacing:.08em;">← ВЕРНУТЬСЯ К ПКЧ</a><p class="note cta-note">После перехода вы увидите порядок оформления, необходимые данные, срок подготовки и дальнейшие шаги.</p><div class="authenticity-stamp">АВТОРСКАЯ СИСТЕМА<br/><b>МЕТОД КАНДАКОВА · ВЕРСИЯ 1.0</b></div><div class="cta-final">Понимание своей природы — это начало осознанных решений.</div></main></div></div><a aria-label="Предыдущая страница" class="arrow left" href="#p28">‹</a><a aria-label="Следующая страница" class="arrow right disabled" href="#p29">›</a><div class="page-counter">29 / 29</div></section><script>
 (function(){
   const pages = Array.from(document.querySelectorAll('.page'));
   function currentIndex(){
