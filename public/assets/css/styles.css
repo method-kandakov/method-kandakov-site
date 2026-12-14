@@ -583,3 +583,16 @@ body.legal main .notice{border-left:2px solid var(--gold-mid);border-top:0;backg
   .author-layout { grid-template-columns: 1fr; gap: 16px; }
   .author-portrait { width: min(100%, 128px); }
 }
+
+#systems, #pkch-order { scroll-margin-top: 110px; }
+.product-faq { max-width: 760px; margin-bottom: 24px; }
+.product-faq details { border-bottom: 1px solid rgba(213, 170, 85, .3); }
+.product-faq summary {
+  padding: 14px 0;
+  color: var(--ivory);
+  font-weight: 700;
+  cursor: pointer;
+}
+.product-faq summary::marker { color: var(--gold-hi); }
+.product-faq p { margin: 0 0 16px; color: var(--muted); line-height: 1.6; }
+.product-faq p a { color: var(--gold-hi); text-decoration: underline; }
