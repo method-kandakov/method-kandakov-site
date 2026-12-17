@@ -5,7 +5,7 @@ This change replaces the single-recipient binding for new PKCH orders. The exist
 ## Behavior
 
 - The site collects a buyer email and required checkout acknowledgements. The backend creates a separate immutable email/product/amount record before payment initiation.
-- Public PKCH price is fixed server-side at RUB 14,900. Client-provided prices are ignored. The frontend never receives either merchant password.
+- Public PKCH price is fixed server-side at RUB 24,900. Client-provided prices are ignored. The frontend never receives either merchant password.
 - Each request has a random idempotency key. Retries reuse the same order; attempts to reassign it to another email are rejected.
 - Signed Robokassa initiation includes the receipt, separate return page, and sorted custom order/product parameters.
 - Only a valid Result URL signature for a registered order and exact stored amount grants access. Unsigned callback email is ignored.

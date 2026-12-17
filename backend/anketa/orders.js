@@ -1,6 +1,6 @@
 'use strict';
 const crypto = require('node:crypto');
-const PRICE_MINOR = 1490000;
+const PRICE_MINOR = 2490000;
 const PRODUCTS = Object.freeze({
   pkch: {price: PRICE_MINOR, label: 'ПКЧ', name: 'Персональная Карта Человека', flag: 'PKCH_SALES_ENABLED', questionnaire: '/anketa-pkch'},
   spkch: {price: 4990000, label: 'СПКЧ', name: 'Стратегическая Персональная Карта Человека', flag: 'SPKCH_SALES_ENABLED', questionnaire: '/anketa-spkch'}
