@@ -4,12 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Метод Кандакова — 5 систем анализа личности в одной карте</title>
-<meta name="description" content="Пять систем и таблица пересечений. Узнайте свои сильные стороны, где их применить и с чего начать.">
+<meta name="description" content="Персональная карта Александра Кандакова. Письменный разбор ваших качеств в работе, деньгах, отношениях и выборе своего дела.">
   <link rel="canonical" href="https://methodkandakov.com/">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/img/logo.png">
 <link rel="stylesheet" href="assets/css/styles.css?v=20261214-pkch-faq">
 <script src="config.js?v=20261116-spkch-live"></script>
+<style>
+  .home-intro .hero-inner {
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) clamp(220px, 30vw, 340px);
+    grid-template-areas:"heading portrait" "detail portrait" "offer portrait";
+    gap:0 clamp(28px, 5vw, 68px);
+    text-align:left;
+  }
+  .home-intro-heading {grid-area:heading;}
+  .home-intro .home-intro-heading h1 {
+    margin:10px 0 18px;
+    font-size:clamp(38px, 5.2vw, 64px);
+    line-height:1.04;
+  }
+  .home-intro-detail {grid-area:detail;}
+  .home-intro .hero-copy {margin:0;}
+  .home-intro .home-intro-method {margin-top:12px;}
+  .home-intro-portrait {
+    grid-area:portrait;
+    align-self:center;
+    position:relative;
+    aspect-ratio:4 / 5;
+    margin:0;
+    overflow:hidden;
+    background:#180e12;
+    border:1px solid var(--line-strong);
+    border-radius:18px;
+  }
+  .home-intro-portrait img {
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    object-position:center 25%;
+  }
+  .home-intro-offer {grid-area:offer;}
+  .home-intro .btns {justify-content:flex-start;}
+  .home-intro .home-intro-order {margin-top:20px;font-size:15px;}
+  .home-intro .home-intro-delivery {margin-top:12px;font-size:13px;}
+  .home-map-example {margin-top:28px;background:linear-gradient(135deg,#180c13,#090706);}
+  .home-map-example .btn {margin-top:20px;}
+  @media(max-width:680px) {
+    .home-intro .hero-inner {
+      grid-template-columns:minmax(0,1fr) clamp(76px, 25vw, 126px);
+      grid-template-areas:"heading heading" "detail portrait" "offer offer";
+      gap:0 12px;
+      padding:28px 0 36px;
+    }
+    .home-intro .home-intro-heading h1 {font-size:clamp(34px, 8.5vw, 51px);}
+    .home-intro .home-intro-detail p {font-size:15px;line-height:1.5;}
+    .home-intro-portrait {align-self:start;border-radius:12px;}
+    .home-intro .btn {min-height:48px;}
+  }
+</style>
 </head><body>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -27,34 +81,26 @@
     <button class="menu-btn" type="button" aria-label="Открыть меню">☰</button>
   </div>
 </header>
-<section class="hero hero-final" id="top">
+<section class="hero hero-final home-intro" id="top">
   <div class="hero-inner">
-    <div class="hero-logo-wrap hero-logo-final" aria-hidden="true">
-      <img src="assets/img/logo.png" alt="">
+    <div class="home-intro-heading">
+      <span class="eyebrow">Персональная Карта Человека</span>
+      <h1>Понять себя, когда пора что-то менять</h1>
     </div>
-    <h1><span class="gold-word">Метод</span><span class="ivory-word">Кандакова</span></h1>
-    <p class="lead">Пять систем анализа личности в одной Персональной карте</p>
-    <p class="hero-copy">Только факты, ваша точка опоры и первый конкретный шаг по вашему вопросу.</p>
-    <p class="hero-copy"><strong>Что входит в карту:</strong><br>
-      • Западная астрология — ваши врождённые качества<br>
-      • Восточная астрология — как вы взаимодействуете с миром<br>
-      • Нумерология — ваши жизненные задачи<br>
-      • Арканы Таро — ваши глубинные сценарии<br>
-      • Human Design — как вы принимаете решения
-    </p>
-    <p class="hero-copy"><strong>Что вы получите:</strong><br>
-      <strong>Работа</strong> — какие задачи и условия вам подходят.<br>
-      <strong>Деньги</strong> — за какой результат вам могут платить.<br>
-      <strong>Отношения</strong> — что для вас важно в близости и о чём стоит договариваться с партнёром.
-    </p>
-    <p class="hero-copy">В конце карты — <strong>первый шаг по вашему вопросу</strong>.</p>
-    <p class="hero-copy">
-      <strong>Стоимость карты — 24 900 ₽</strong><br>
-      Подготовка — 5 календарных дней после получения данных.
-    </p>
+    <div class="home-intro-detail">
+      <p class="hero-copy">Что у вас получается лучше всего? Почему в работе или отношениях повторяется одно и то же? В карте вы увидите, как ваши качества связаны с этими ситуациями и какой первый шаг можно попробовать.</p>
+      <p class="hero-copy home-intro-method">Александр Кандаков лично собирает карту по пяти системам и сопоставляет выводы с вашим опытом.</p>
+    </div>
+    <figure class="home-intro-portrait">
+      <img src="assets/img/alexandr-kandakov.webp" alt="Александр Кандаков, автор Метода" width="1600" height="2400" fetchpriority="high">
+    </figure>
+    <div class="home-intro-offer">
+      <p class="hero-copy home-intro-order"><strong>24 900 ₽</strong> · 5 календарных дней после получения данных</p>
     <div class="btns">
       <a class="btn btn-outline" href="/pkch-demo">Посмотреть пример карты</a>
       <a class="btn btn-gold" href="pkch.html" data-checkout="pkch" data-title="Персональная Карта Человека" data-price="24 900 ₽">Создать мою карту</a>
+    </div>
+      <p class="hero-copy home-intro-delivery">После подтверждения оплаты на вашу почту придёт ссылка на анкету.</p>
     </div>
   </div>
 </section>
@@ -63,14 +109,21 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Когда нужен Метод</div>
-      <h2>Что вы хотите изменить в своей жизни?</h2>
-      <p>Начните с задачи, которая важна сейчас. Карта поможет увидеть, на что опереться, какие условия вам подходят и что стоит проверить первым.</p>
+      <h2>В каких ситуациях помогает карта</h2>
+      <p>Начните с того, что занимает вас сейчас. Разбор покажет, какие ваши качества уже помогают и где привычный способ действовать стоит пересмотреть.</p>
     </div>
-    <div class="grid grid-3">
-      <div class="card"><span class="num">РАБОТА</span><h3>Хочу сменить работу. Куда идти?</h3><p>Посмотрите, какие задачи вам даются сильнее всего, в какой среде вы можете раскрыться и какое направление стоит попробовать.</p></div>
-      <div class="card"><span class="num">ДЕНЬГИ</span><h3>За что мне могут платить больше?</h3><p>Разберите, какую ценность вы уже создаёте, где её можно применить и какой вариант заработка проверить первым.</p></div>
-      <div class="card"><span class="num">ОТНОШЕНИЯ</span><h3>Какие отношения мне подходят?</h3><p>Уточните, что для вас важно в близости, в каких условиях вам легче быть собой и о чём стоит поговорить с партнёром.</p></div>
+    <div class="grid grid-4">
+      <div class="card"><span class="num">РАБОТА</span><h3>Справляюсь, но хочу другой работы</h3><p>Разберите, какие задачи у вас получаются особенно хорошо и в какой среде вам легче применять эти качества.</p></div>
+      <div class="card"><span class="num">ДЕНЬГИ</span><h3>Обязанностей больше, доход тот же</h3><p>Посмотрите, за какой результат вы можете просить больше и как обсудить это на конкретных примерах.</p></div>
+      <div class="card"><span class="num">ОТНОШЕНИЯ</span><h3>Снова разговор заканчивается молчанием</h3><p>Заметьте, что повторяется в трудных разговорах и какую просьбу стоит сказать прямо.</p></div>
+      <div class="card"><span class="num">ПРЕДНАЗНАЧЕНИЕ</span><h3>Хочу своё дело, но пока не знаю какое</h3><p>Сопоставьте то, что вам интересно, с тем, что у вас получается. Выберите направление, которое можно проверить на практике.</p></div>
     </div>
+    <article class="card home-map-example">
+      <span class="num">ПРИМЕР РАЗБОРА</span>
+      <h3>Внимание к деталям помогает видеть то, что упускают другие</h3>
+      <p>В работе вы замечаете ошибку до того, как она обойдётся дорого. Но можете отложить сдачу готовой работы из-за мелочей. В отношениях замечаете перемену в настроении близкого, а иногда додумываете причину. Один шаг для проверки — в следующем разговоре спросить, что произошло, и дать человеку ответить.</p>
+      <a class="btn btn-outline" href="/pkch-demo">Открыть пример карты</a>
+    </article>
     <p class="scope-boundary"><strong>Метод помогает разобраться в своих качествах и принять решение.</strong> Он не предсказывает события и не заменяет медицинскую, психологическую, юридическую или финансовую помощь.</p>
   </div>
 </section>
@@ -78,8 +131,8 @@
 <section class="content-section" id="systems" aria-labelledby="systems-heading">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="systems-heading">Пять систем и таблица пересечений</h2>
-      <p>Я делаю расчёты по каждой системе отдельно. Каждая даёт свои вопросы к вашему характеру, привычкам и выбору.</p>
+      <h2 id="systems-heading">Как пять систем складываются в одну карту</h2>
+      <p>Каждая система даёт свой взгляд на ваши качества и привычки. В таблице пересечений я сопоставляю эти наблюдения, а затем сверяю их с примерами из вашей жизни.</p>
     </div>
     <ol class="author-steps">
       <li><strong>Западная астрология.</strong> Природные склонности и жизненные циклы.</li>
@@ -100,7 +153,7 @@
     <div class="section-head">
       <div class="eyebrow">Автор Метода</div>
       <h2 id="method-heading">Александр Кандаков</h2>
-      <p class="author-intro">Я создал Метод Кандакова, чтобы у человека после разбора была цельная картина. Я лично составляю каждую карту и разбираю, как ваши качества проявляются в жизни и где они могут стать опорой для важного решения.</p>
+      <p class="author-intro">После нескольких разборов по разным системам часто остаётся один вопрос: что из этого действительно про меня и что с этим делать? Ради ответа на него я создал Метод Кандакова. Я лично составляю каждую карту и разбираю, как одно и то же качество может помогать в одной ситуации и мешать в другой.</p>
       <a class="btn btn-outline" href="/author">Об авторе</a>
     </div>
   </div>
@@ -117,7 +170,7 @@
       <article class="card product-card">
         <div class="num">01 · ПКЧ</div><h3>Персональная Карта Человека</h3>
         <div class="question">«Кто я и что во мне происходит?»</div>
-        <p>Понять свою природу, сильные и слабые стороны. Увидеть подходящие направления и первый шаг по вашему вопросу.</p>
+        <p>Получить письменный разбор своих качеств в работе, деньгах, отношениях и выборе своего дела. В конце карты — первый шаг по вашему вопросу.</p>
         <div class="price">24 900 ₽</div>
         <div class="product-actions">
           <a class="btn btn-gold" href="#" data-checkout="pkch" data-title="Персональная Карта Человека" data-price="24 900 ₽">Создать мою карту</a>
