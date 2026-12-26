@@ -99,3 +99,19 @@ test('legacy compact eight-digit code resolves to the delivered canonical code',
  assert.deepEqual(await r.service.checkReference(check),{pkchCode:'PKCH-03-11-08-01',pkchOrderId:a.order});
  await assert.rejects(r.service.checkReference({...check,pkchCode:'03110802'}),/invalid_pkch_reference/);
 });
+
+test('SPKCH preserves its previous price on an existing order and honors the new price for new orders', async () => {
+  const r = rig();
+  const orderInput = {...input(), product: 'spkch'};
+  const order = await r.service.create(orderInput);
+  const row = r.rows.get(order.order);
+  assert.equal(order.fields.OutSum, '50000.00');
+  row.amount_minor = 4990000;
+  const retry = await r.service.create(orderInput);
+  assert.equal(retry.order, order.order);
+  assert.equal(retry.fields.OutSum, '49900.00');
+  assert.equal(JSON.parse(decodeURIComponent(retry.fields.Receipt)).items[0].sum, 49900);
+  await assert.rejects(r.service.payment(payment(row, {OutSum:'50000.00'})), /invalid_payment/);
+  assert.equal(await r.service.payment(payment(row)), order.order);
+  assert.equal(r.rows.get(order.order).status, 'paid');
+});
