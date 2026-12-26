@@ -3,7 +3,7 @@ const crypto = require('node:crypto');
 const PRICE_MINOR = 2490000;
 const PRODUCTS = Object.freeze({
   pkch: {price: PRICE_MINOR, label: 'ПКЧ', name: 'Персональная Карта Человека', flag: 'PKCH_SALES_ENABLED', questionnaire: '/anketa-pkch'},
-  spkch: {price: 4990000, label: 'СПКЧ', name: 'Стратегическая Персональная Карта Человека', flag: 'SPKCH_SALES_ENABLED', questionnaire: '/anketa-spkch'}
+  spkch: {price: 5000000, label: 'СПКЧ', name: 'Стратегическая Персональная Карта Человека', flag: 'SPKCH_SALES_ENABLED', questionnaire: '/anketa-spkch'}
 });
 function product(value) {
   if (!Object.hasOwn(PRODUCTS, value)) throw Error('invalid_checkout');
@@ -92,7 +92,12 @@ function service({store,mail,env=process.env,now=Date.now}) {
       proposed.privacy_version='operator-technical-check';
     }
     const row=await store.create(proposed);
-    if(row.request_key!==proposed.request_key||row.email!==proposed.email||row.product!==proposed.product||Number(row.amount_minor)!==proposed.amount_minor)throw Error('checkout_conflict');
+    const storedAmount = Number(row.amount_minor);
+    const isPreviousSpkchPrice = !control && row.product === 'spkch' && storedAmount === 4990000;
+    if (row.request_key !== proposed.request_key || row.email !== proposed.email ||
+        row.product !== proposed.product || (storedAmount !== proposed.amount_minor && !isPreviousSpkchPrice)) {
+      throw Error('checkout_conflict');
+    }
     if(row.status==='paid')return {order:row.id,alreadyPaid:true,statusToken:capability(row,'status',env)};
     return checkout(row,env);
   }

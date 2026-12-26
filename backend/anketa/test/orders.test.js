@@ -21,9 +21,9 @@ test('SPKCH has its own fixed price, signed receipt, paid form and immutable buy
   const source=await r.service.create(input('strategy@example.com','pkch-before-strategy-12345'));r.rows.get(source.order).status='paid';await r.service.registerIssued({order:source.order,code:'PKCH-TEST-0001',deliveryProof:'owner-confirmed-delivery'});
   const c=await r.service.create({...input('strategy@example.com','strategy-request-123456789'),product:'spkch',amount_minor:1000});
   const row=r.rows.get(c.order),f=c.fields;
-  assert.equal(f.OutSum,'49900.00');assert.equal(f.Shp_product,'spkch');
+  assert.equal(f.OutSum,'50000.00');assert.equal(f.Shp_product,'spkch');
   assert.match(JSON.parse(decodeURIComponent(f.Receipt)).items[0].name,/Стратегическая/);
-  assert.equal(JSON.parse(decodeURIComponent(f.Receipt)).items[0].sum,49900);
+  assert.equal(JSON.parse(decodeURIComponent(f.Receipt)).items[0].sum,50000);
   const expected=crypto.createHash('sha256').update([f.MerchantLogin,f.OutSum,f.InvId,f.Receipt,f.SuccessUrl2,'GET',f.FailUrl2,'GET',env.ROBOKASSA_PASSWORD1,'Shp_order='+row.id,'Shp_product=spkch'].join(':')).digest('hex');
   assert.equal(f.SignatureValue,expected);
   await assert.rejects(r.service.payment(payment(row,{Shp_product:'pkch'})),/invalid_payment/);
@@ -42,7 +42,7 @@ test('product gates are independent and unknown products cannot be charged',()=>
   const sp={...input(),product:'spkch'};
   assert.throws(()=>flow.draft(sp,{...env,SPKCH_SALES_ENABLED:'false'}),/sales_disabled/);
   assert.equal(flow.draft(input(),{...env,SPKCH_SALES_ENABLED:'false'}).amount_minor,2490000);
-  assert.equal(flow.draft(sp,{...env,PKCH_SALES_ENABLED:'false'}).amount_minor,4990000);
+  assert.equal(flow.draft(sp,{...env,PKCH_SALES_ENABLED:'false'}).amount_minor,5000000);
   for(const product of ['private','club','constructor','__proto__'])assert.throws(()=>flow.draft({...sp,product},env),/invalid_checkout/);
 });
 test('SPKCH requires its reference and 90-day task instead of birth fields',()=>{
