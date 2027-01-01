@@ -11,6 +11,16 @@
 <link rel="stylesheet" href="assets/css/styles.css?v=20261214-pkch-faq">
 <script src="config.js?v=20261116-spkch-live"></script>
 <style>
+  .site-header .brand-copy strong {color:#ebc785;}
+  .site-header .brand-copy small {color:#bba88f;}
+  .hero-final.home-intro {
+    background:
+      radial-gradient(ellipse at 85% 22%,rgba(106,25,53,.42),transparent 62%),
+      radial-gradient(ellipse at 19% 10%,rgba(153,101,43,.19),transparent 55%),
+      linear-gradient(165deg,#160b11 0%,#10070c 48%,#000 94%);
+  }
+  .home-intro .home-intro-detail .hero-copy {color:#decab4;}
+  .home-intro .home-intro-detail .hero-copy:nth-of-type(2) {color:#ebd2aa;}
   .home-intro .hero-inner {
     display:grid;
     grid-template-columns:minmax(0, 1fr) clamp(220px, 30vw, 340px);
@@ -23,6 +33,17 @@
     margin:10px 0 18px;
     font-size:clamp(38px, 5.2vw, 64px);
     line-height:1.04;
+    color:#edcf98;
+  }
+  @supports ((-webkit-background-clip:text) or (background-clip:text)) {
+    @media (forced-colors:none) {
+      .home-intro .home-intro-heading h1 {
+        background-image:linear-gradient(142deg,#f6e8cd 5%,#e0b46e 43%,#f3dbad 68%,#d1a063 98%);
+        -webkit-background-clip:text;
+        background-clip:text;
+        color:transparent;
+      }
+    }
   }
   .home-intro-detail {grid-area:detail;}
   .home-intro .hero-copy {margin:0;}
