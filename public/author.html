@@ -56,7 +56,9 @@
       --bg:#050403;
       --bg2:#0b0805;
       --ivory:#f2eadf;
-      --muted:#b8ad9f;
+      --muted:#decab4;
+      --champagne:#f1d8ae;
+      --accent-text:#eed1a1;
       --gold:#d9aa53;
       --gold2:#f0c46d;
       --line:rgba(217,170,83,.24);
@@ -88,7 +90,7 @@
     }
     .brand{display:flex;align-items:center;gap:16px;text-decoration:none}
     .brand img{width:56px;height:56px;object-fit:contain}
-    .brand strong{display:block;letter-spacing:.22em;font-size:14px}
+    .brand strong{display:block;letter-spacing:.22em;font-size:14px;color:#ebc785}
     .brand small{display:block;margin-top:6px;color:#9f968b;letter-spacing:.24em;font-size:10px}
     nav{display:flex;gap:26px;align-items:center;font-size:14px;color:#d7cec3}
     nav a{text-decoration:none}
@@ -102,6 +104,7 @@
     .kicker:before{content:"";width:42px;height:1px;background:var(--gold)}
     h1{
       margin:22px 0 20px;
+      color:var(--champagne);
       font-family:Georgia,"Times New Roman",serif;
       font-weight:500;
       font-size:clamp(46px,6.2vw,86px);
@@ -109,7 +112,7 @@
       letter-spacing:-.035em
     }
     .gold{color:var(--gold)}
-    .lead{max-width:720px;font-size:clamp(19px,2vw,25px);color:#e3dbd0;line-height:1.5}
+    .lead{max-width:720px;font-size:clamp(19px,2vw,25px);color:var(--muted);line-height:1.5}
     .hero-copy{margin:26px 0 0;max-width:720px;color:var(--muted);font-size:17px}
     .photo-frame{
       position:relative;padding:12px;border:1px solid var(--line);
@@ -129,15 +132,17 @@
     h2{
       font-family:Georgia,"Times New Roman",serif;
       font-size:clamp(34px,4vw,55px);
+      color:var(--champagne);
       font-weight:500;line-height:1.08;margin:0
     }
-    .body-copy{color:#d9d0c5;font-size:18px}
+    .body-copy{color:var(--muted);font-size:18px}
+    .body-copy p strong{color:var(--accent-text)}
     .body-copy p{margin:0 0 22px}
     .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
     .principle{padding:26px;border:1px solid var(--line);background:rgba(255,255,255,.018)}
     .principle .n{color:var(--gold);font-size:12px;letter-spacing:.16em}
-    .principle h3{font-size:20px;margin:12px 0 8px}
-    .principle p{margin:0;color:#a99f93;font-size:15px}
+    .principle h3{font-size:20px;margin:12px 0 8px;color:var(--accent-text)}
+    .principle p{margin:0;color:var(--muted);font-size:15px}
     .quote{
       margin-top:42px;padding:30px 32px;border-left:1px solid var(--gold);
       background:linear-gradient(90deg,rgba(217,170,83,.07),transparent)
@@ -236,7 +241,10 @@
         <p>В школе и институте нас учили отвечать правильно, укладываться в сроки и справляться с тем, что от нас ждут. Гораздо реже нас спрашивали: <strong>что у тебя получается особенно хорошо, в каких условиях тебе интересно работать и за какой результат тебе могут платить?</strong></p>
         <p>К взрослому возрасту легко привыкнуть к роли, в которой тебя ценят окружающие. Ты умеешь с ней справляться. Но когда хочется сменить работу, больше зарабатывать или понять, чего тебе не хватает в отношениях, прежние ответы уже мало помогают.</p>
         <p>Я создал Метод Кандакова, потому что после нескольких разборов по разным системам у человека часто остаётся один вопрос: <strong>«Что из всего этого действительно про меня и что мне делать дальше?»</strong></p>
-        <p>Мне нравится образ из природы. Волк умеет действовать вместе со стаей, медведь часто действует один. С людьми это тоже хорошо видно. Одного называют ответственным за то, что он умеет собрать команду и довести её до результата. Другого — за то, что он первым замечает ошибку, которая дорого обойдётся. Слово одно, а работа, в которой каждый из них особенно силён, может быть совсем разной.</p>
+        <p>Мне нравится образ змеи и волка. Представьте, что два человека готовят запуск одного проекта.</p>
+        <p><strong>Змея.</strong> Первый наблюдает и выбирает момент. Ещё до запуска замечает слабое место, которое остальные пропустили. Эта выдержка помогает, пока нужно разобраться. Если команда уже собирается действовать, а он всё ещё держит наблюдение при себе, исправлять ошибку придётся позже.</p>
+        <p><strong>Волк.</strong> Второй собирает людей, договаривается о ролях и помогает команде двигаться вместе. Это его сила, когда работу нужно разделить. В простой задаче та же привычка может обернуться лишними согласованиями, хотя решение уже можно принять.</p>
+        <p>В карте я смотрю, где ваше качество приносит результат и в какой момент полезно сменить способ действия.</p>
         <p><strong>Я лично составляю каждую Персональную Карту Человека.</strong> Провожу отдельные расчёты по <a href="/#systems">пяти системам</a> и сопоставляю выводы в таблице пересечений. Смотрю, где они сходятся и что нужно уточнить по примерам из вашей жизни. Так общее описание становится конкретным выводом, который можно проверить на собственном опыте.</p>
         <p>В готовой карте вы увидите, <strong>какие качества помогают вам в работе, деньгах и отношениях, где они могут мешать и какой первый шаг стоит сделать по вашему вопросу</strong>.</p>
         <a class="cta" href="/pkch-demo">Посмотреть пример карты</a>
