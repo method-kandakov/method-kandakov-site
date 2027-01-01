@@ -1,0 +1,61 @@
+.brand-palette {
+  --brand-champagne: #f1d8ae;
+  --brand-copy: #decab4;
+  --brand-gold: #eed1a1;
+  --brand-gold-gradient: linear-gradient(142deg, #f6e8cd 5%, #e0b46e 43%, #f3dbad 68%, #d1a063 98%);
+}
+
+.brand-palette .site-header .brand-copy strong {
+  color: #ebc785;
+}
+
+.brand-palette .site-header .brand-copy small {
+  color: #bba88f;
+}
+
+.brand-palette .product-hero h1,
+.brand-palette .content-section .section-head h2,
+.brand-palette .content-section .card h3,
+.brand-palette .product-hero .price,
+.brand-palette .product-card .price {
+  color: var(--brand-champagne);
+}
+
+.brand-palette .product-hero .lead,
+.brand-palette .product-author p,
+.brand-palette .content-section .section-head p,
+.brand-palette .content-section .card p,
+.brand-palette .content-section .author-intro,
+.brand-palette .content-section .author-steps,
+.brand-palette .product-faq p {
+  color: var(--brand-copy);
+}
+
+.brand-palette .product-card .question,
+.brand-palette .product-hero .product-question,
+.brand-palette .product-author strong,
+.brand-palette .content-section .author-steps strong {
+  color: var(--brand-gold);
+}
+
+.brand-palette .product-card {
+  border-color: rgba(213, 170, 85, .42);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  @media (forced-colors: none) {
+    .brand-palette .product-hero h1,
+    .brand-palette .product-hero .price,
+    .brand-palette .product-card .price,
+    .brand-palette--author .hero h1 {
+      background-image: var(--brand-gold-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-palette--author .hero h1 .gold {
+      color: inherit;
+    }
+  }
+}
