@@ -67,8 +67,26 @@
   color: var(--brand-champagne);
 }
 
+.brand-palette #faq {
+  scroll-margin-top: 112px;
+}
+
+.brand-palette #faq .product-faq summary,
+.brand-palette #faq .btn-outline {
+  color: var(--brand-champagne);
+}
+
+.brand-palette #faq .product-faq summary::marker {
+  color: var(--brand-gold);
+}
+
+.brand-palette #faq .product-faq details[open] summary {
+  color: var(--brand-gold);
+}
+
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   @media (forced-colors: none) {
+    .brand-palette #faq-heading,
     .brand-palette .map-summary .quote span,
     .brand-palette .product-hero h1,
     .brand-palette .product-hero .price,
